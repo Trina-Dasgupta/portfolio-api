@@ -2,6 +2,7 @@ import express from "express";
 import mongoose from "mongoose";
 import authRoutes from "./routes/authRoutes.js";
 import adminRoutes from "./routes/adminRoutes.js";
+import askRoutes from "./routes/askRoutes.js";
 import cookieParser from "cookie-parser";
 import cors from "cors";
 import { logger } from "./utils/logger.js";
@@ -67,6 +68,7 @@ app.use("/api", async (req, res, next) => {
 
 app.use("/api/auth", authRoutes);
 app.use("/api/admin", adminRoutes);
+app.use("/api/ask", askRoutes);
 
 app.get("/", (req, res) => {
   res.json({ message: "Hello World !!" });
