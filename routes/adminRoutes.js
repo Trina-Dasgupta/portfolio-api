@@ -25,6 +25,7 @@ import {
   updateProjectController,
   updateTweetIds,
 } from "../controllers/adminController.js";
+import { deleteQuestionController, getQuestionsController } from "../controllers/askController.js";
 import {
   getCvController,
   getCvInfoController,
@@ -288,6 +289,11 @@ adminRouter.patch(
 adminRouter.get("/projectsList", getProjectsListController);
 
 adminRouter.get("/languages", getProjectLanguagesController);
+
+// Questions asked to the site's assistant
+adminRouter.get("/questions", verifyAdmin, getQuestionsController);
+
+adminRouter.delete("/questions/:id", verifyAdmin, deleteQuestionController);
 
 // Overview Content
 adminRouter.get("/overview", getOverviewController);
