@@ -42,6 +42,29 @@ app.use((req, res, next) => {
 app.use('/uploads', express.static(getLocalStoragePath()));
 
 
+// A serverless instance can start while the database is unreachable, so each
+// request makes sure there is a connection instead of relying on startup.
+let connecting = null;
+const connectDatabase = async () => {
+  if (mongoose.connection.readyState === 1) return;
+  connecting ??= mongoose
+    .connect(process.env.MONGODB_URI, { serverSelectionTimeoutMS: 8000 })
+    .finally(() => {
+      connecting = null;
+    });
+  await connecting;
+};
+
+app.use("/api", async (req, res, next) => {
+  try {
+    await connectDatabase();
+    next();
+  } catch (error) {
+    console.error("Database connection failed:", error.message);
+    res.status(503).json({ success: false, message: "Database unavailable" });
+  }
+});
+
 app.use("/api/auth", authRoutes);
 app.use("/api/admin", adminRoutes);
 
@@ -49,8 +72,7 @@ app.get("/", (req, res) => {
   res.json({ message: "Hello World !!" });
 }); 
 
-mongoose
-  .connect(process.env.MONGODB_URI)
+connectDatabase()
   .then(() => console.log("MongoDB Connected ✅"))
   .catch((err) => console.log(err));
 
