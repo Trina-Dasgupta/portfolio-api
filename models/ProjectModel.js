@@ -22,14 +22,20 @@ const ProjectSchema = new Schema(
       required: true,
       trim: true,
     },
+    // Work projects have no public code or demo, so links are optional
     gitHubLink: {
       type: String,
-      required: true,
+      default: "",
       trim: true,
     },
     liveLink: {
       type: String,
-      required: true,
+      default: "",
+      trim: true,
+    },
+    videoLink: {
+      type: String,
+      default: "",
       trim: true,
     },
     images: {

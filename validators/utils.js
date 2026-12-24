@@ -34,3 +34,13 @@ export const stringArray = () =>
         return `${path} cannot be empty`;
       },
     });
+
+// Reusable helper for a link that may be left empty
+export const optionalUrl = (name) =>
+  z
+    .string()
+    .trim()
+    .refine((value) => value === "" || (/^https?:\/\//.test(value) && URL.canParse(value)), {
+      error: `${name} must be a valid URL`,
+    })
+    .optional();

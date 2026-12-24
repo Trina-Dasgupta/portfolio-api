@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { requiredString, stringArray } from "./utils.js";
+import { optionalUrl, requiredString, stringArray } from "./utils.js";
 import fs from "fs";
 
 export const aboutCreateSchema = z.object({
@@ -78,8 +78,9 @@ export const projectCreateSchema = z.object({
   navLink: requiredString(),
   description: requiredString(),
   readmeContent: requiredString(),
-  gitHubLink: requiredString().url("gitHubLink must be a valid URL"),
-  liveLink: requiredString().url("liveLink must be a valid URL"),
+  gitHubLink: optionalUrl("gitHubLink"),
+  liveLink: optionalUrl("liveLink"),
+  videoLink: optionalUrl("videoLink"),
    images: z
     .array(requiredString())
     .max(12, "Maximum 12 images per project")

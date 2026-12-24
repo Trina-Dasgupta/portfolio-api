@@ -645,6 +645,7 @@ export const getProjectsListController = async (_, res) => {
         stack: proj.stack,
         liveLink: proj.liveLink,
         gitHubLink: proj.gitHubLink,
+        videoLink: proj.videoLink,
         image: proj.images[0],
         languages: proj.languagesUsed.map((lang) => lang.name),
       })),
@@ -695,7 +696,7 @@ export const getOverviewController = async (req, res) => {
     const overviewReadmeContent = ownerData.aboutReadme;
     const projects = await Project.find({})
 
-      .select("name navLink description stack createdAt")
+      .select("name navLink description stack gitHubLink createdAt")
       .sort({ createdAt: -1 })
       .limit(3)
       .lean();
@@ -713,6 +714,7 @@ export const getOverviewController = async (req, res) => {
             stack: proj.stack,
             readTime: null,
             link: `/projects/${proj.navLink}`,
+            isPrivate: !proj.gitHubLink,
           })),
           ...blogs?.map((blog) => ({
             type: "blog",
