@@ -26,11 +26,16 @@ import {
   updateTweetIds,
 } from "../controllers/adminController.js";
 import { deleteQuestionController, getQuestionsController } from "../controllers/askController.js";
+import { deleteItem } from "../controllers/deleteController.js";
 import {
   getCvController,
   getCvInfoController,
   updateCvController,
 } from "../controllers/cvController.js";
+import Achievement from "../models/AchievementModel.js";
+import Blog from "../models/BlogModel.js";
+import Experience from "../models/ExperienceModel.js";
+import Project from "../models/ProjectModel.js";
 import { verifyAdmin } from "../middlewares/checkAuth.js";
 import { validateRequest } from "../middlewares/validateRequest.js";
 import {
@@ -223,6 +228,8 @@ adminRouter.patch(
   updateBlogByIdController
 );
 
+adminRouter.delete("/blog/:id", verifyAdmin, deleteItem(Blog));
+
 adminRouter.get("/blog", getBlogsController);
 
 // Experience Route
@@ -240,6 +247,8 @@ adminRouter.patch(
   updateExperienceController
 );
 
+adminRouter.delete("/experience/:id", verifyAdmin, deleteItem(Experience));
+
 adminRouter.get("/experience", getExperienceController);
 
 // Achievements Route
@@ -256,6 +265,8 @@ adminRouter.patch(
   validateRequest(updateAchievementSchema),
   updateAchievementController
 );
+
+adminRouter.delete("/achievement/:id", verifyAdmin, deleteItem(Achievement));
 
 adminRouter.get("/achievement", getAchievementController);
 
@@ -285,6 +296,8 @@ adminRouter.patch(
   validateRequest(projectUpdateSchema),
   updateProjectController
 );
+
+adminRouter.delete("/project/:id", verifyAdmin, deleteItem(Project));
 
 adminRouter.get("/projectsList", getProjectsListController);
 
