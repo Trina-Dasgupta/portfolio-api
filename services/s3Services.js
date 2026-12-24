@@ -245,8 +245,11 @@ export const deleteS3Object = async ({ Key, url }) => {
       console.error("Error deleting from S3:", error);
       throw error;
     }
-  } else if (isVercel && url) {
-    // Delete from Vercel Blob
+  } else if (isVercel) {
+    // Files committed to uploads/ are read-only on Vercel, so only blobs can be deleted
+    if (!url?.includes(".blob.vercel-storage.com/")) {
+      return { message: "Not a Vercel Blob file, skipped", success: true };
+    }
     try {
       await del(url);
       console.log("File deleted from Vercel Blob");

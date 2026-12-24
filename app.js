@@ -23,7 +23,8 @@ app.use(
   })
 );
 
-app.use(express.json());
+// Image uploads arrive as base64 JSON; 4.5mb is Vercel's request limit
+app.use(express.json({ limit: "4.5mb" }));
 app.use(cookieParser(process.env.COOKIE_SECRECT));
 
 app.use((req, res, next) => {

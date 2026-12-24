@@ -88,7 +88,7 @@ export const updateAboutController = async (req, res) => {
     if (req.body.profilePic) {
       if (ownerData.profilePic) {
         const key = ownerData.profilePic.split("/").pop();
-        await deleteS3Object({ Key: key });
+        await deleteS3Object({ Key: key, url: ownerData.profilePic });
       }
     }
 
@@ -253,7 +253,9 @@ export const createExperienceController = async (req, res) => {
 
 export const getExperienceController = async (req, res) => {
   try {
-    const experiences = await Experience.find({}).lean();
+    const experiences = await Experience.find({})
+      .sort({ isCurrent: -1, _id: -1 })
+      .lean();
 
     return ApiResponse.success(res, {
       message:
@@ -303,7 +305,7 @@ export const updateExperienceController = async (req, res) => {
     if (req.body.companyLogo) {
       if (experience.companyLogo) {
         const key = experience.companyLogo.split("/").pop();
-        await deleteS3Object({ Key: key });
+        await deleteS3Object({ Key: key, url: experience.companyLogo });
       }
     }
 
@@ -393,7 +395,7 @@ export const updateAchievementController = async (req, res) => {
     if (req.body.companyLogo) {
       if (achievement.companyLogo) {
         const key = achievement.companyLogo.split("/").pop();
-        await deleteS3Object({ Key: key });
+        await deleteS3Object({ Key: key, url: achievement.companyLogo });
       }
     }
 
@@ -404,7 +406,7 @@ export const updateAchievementController = async (req, res) => {
       );
       for (const imgUrl of imagesToDelete) {
         const key = imgUrl.split("/").pop();
-        await deleteS3Object({ Key: key });
+        await deleteS3Object({ Key: key, url: imgUrl });
       }
     }
 
@@ -610,7 +612,7 @@ export const updateProjectController = async (req, res) => {
       await Promise.all(
         imagesToDelete.map((imgUrl) => {
           const key = imgUrl.split("/").pop();
-          return deleteS3Object({ Key: key });
+          return deleteS3Object({ Key: key, url: imgUrl });
         })
       );
     }
