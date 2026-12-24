@@ -636,7 +636,7 @@ export const updateProjectController = async (req, res) => {
 
 export const getProjectsListController = async (_, res) => {
   try {
-    const projects = await Project.find({}).lean();
+    const projects = await Project.find({}).sort({ createdAt: -1 }).lean();
     return ApiResponse.success(res, {
       data: projects.map((proj) => ({
         title: proj.name,
