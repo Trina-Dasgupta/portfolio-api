@@ -1,4 +1,4 @@
-import { Router } from "express";
+import express, { Router } from "express";
 import {
   createAboutController,
   createAchievementController,
@@ -25,6 +25,11 @@ import {
   updateProjectController,
   updateTweetIds,
 } from "../controllers/adminController.js";
+import {
+  getCvController,
+  getCvInfoController,
+  updateCvController,
+} from "../controllers/cvController.js";
 import { verifyAdmin } from "../middlewares/checkAuth.js";
 import { validateRequest } from "../middlewares/validateRequest.js";
 import {
@@ -178,6 +183,18 @@ adminRouter.patch(
   verifyAdmin,
   validateRequest(aboutUpdateSchema),
   updateAboutController
+);
+
+// CV Routes: the PDF is sent as the raw request body
+adminRouter.get("/cv", getCvController);
+
+adminRouter.get("/cv/info", getCvInfoController);
+
+adminRouter.put(
+  "/cv",
+  verifyAdmin,
+  express.raw({ type: "application/pdf", limit: "4mb" }),
+  updateCvController
 );
 
 // Twitter Routes
