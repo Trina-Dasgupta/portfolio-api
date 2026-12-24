@@ -27,7 +27,7 @@ Content-Type: application/json
 
 {
     "profilePic": "ssfsfdf",
-    "name": "Sahil",
+    "name": "Trina",
     "role": "sdss",
     "miniDescription": "vdvv",
     "description": "Ddd",
